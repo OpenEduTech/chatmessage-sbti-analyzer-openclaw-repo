@@ -6,10 +6,6 @@ Installable OpenClaw / Codex skill for exporting WeChat or Feishu chats and gene
 - role avatar insertion in final reports
 - reusable prompts, templates, and polishing workflow
 
-Reference project:
-
-- https://github.com/OpenEduTech/chatmessage-mbti-analyzer-openclaw-repo
-
 ## 中文版
 
 ### 项目简介
@@ -143,6 +139,63 @@ Install the skill from https://github.com/OpenEduTech/chatmessage-sbti-analyzer-
 5. 生成中文正式报告初稿
 6. 生成最终润色提示词
 7. 可选地通过飞书 CLI 把报告发布到飞书文档或发送通知
+
+### SBTI 性格测试是什么
+
+在这个仓库里，`SBTI` 指的是一种基于聊天行为模式的角色化人格分析框架。
+
+你可以把它理解为：
+
+- 通过聊天中的表达方式、推进方式、情绪反应和社交风格来判断一个人的行为倾向
+- 最终不是输出抽象维度缩写，而是落到更容易理解的角色标签
+- 更适合做聊天画像、关系分析和团队协作分析
+
+需要注意：
+
+- 这里的 SBTI 不是临床诊断
+- 也不是严格意义上的标准心理测评量表
+- 它更像是一套用于聊天分析的固定角色系统
+
+### 27 个角色简表
+
+#### 摆烂躺平组
+
+- `DEAD` 死者：彻底躺平，低反应、低投入、虚无感强
+- `ZZZZ` 装死者：常年困倦或掉线，存在感低
+- `MALO` 吗喽：佛系摆烂型打工人，能混则混
+- `IMFW` 废物：强自嘲和低自我评价，容易先否定自己
+- `OJBK` 无所谓人：很少较真，主打都行、可以、没关系
+
+#### 情绪内耗组
+
+- `IMSB` 自我攻击者：遇事容易先怪自己，内耗重
+- `OH-NO` 哦不人：焦虑敏感，习惯先想坏结果
+- `THAN-K` 感恩者：老好人倾向，容易过度感谢和讨好
+- `ATM-er` 送钱者：容易为别人付出时间、精力和资源
+- `LOVE-R` 多情者：情绪感受深，容易被关系牵动
+- `JOKE-R` 小丑：用搞笑和扮丑来活跃气氛或缓冲压力
+- `HHHH` 傻乐者：表面轻松搞笑，内里可能更敏感
+
+#### 人间清醒组
+
+- `BOSS` 领导者：定方向、控节奏、天然想带队
+- `CTRL` 拿捏者：理性控场，擅长判断和拿捏局面
+- `GOGO` 行者：执行力强，少空谈，想到就做
+- `THIN-K` 思考者：偏理性分析，先想清楚再行动
+- `SHIT` 狗屎人：嘴上吐槽、心里清醒，常收拾残局
+- `MONK` 僧人：佛系抽离，重安静、重边界、重内在稳定
+
+#### 社交 / 个性组
+
+- `MUM` 妈妈：爱照顾人，操心、补位、维系关系
+- `FAKE` 伪人：社交切换感强，不轻易暴露真实想法
+- `SEXY` 尤物：自信张扬，天然容易成为焦点
+- `SOLO` 孤儿：独处偏好强，边界感强，社交耗能
+- `FUCK` 草者：反骨、叛逆、不服管，压不住
+- `WOC!` 握草人：直率暴躁，情绪反应快
+- `DRUN-K` 酒鬼：习惯借酒表达情绪或释放压力
+- `POOR` 贫穷者：强打工人生存感，经常围绕资源和钱
+- `Dior-s` 屌丝：犬儒、自嘲、对成功学和主流叙事有距离感
 
 ### 固定角色库
 
@@ -399,6 +452,63 @@ This skill adds a higher-level analysis workflow on top of chat-export CLIs:
 5. generate a Chinese draft report
 6. generate a final polishing prompt
 7. optionally publish the report to Feishu Docs or send a Feishu notification
+
+### What SBTI Means in This Repository
+
+In this repository, `SBTI` is a role-based personality reading framework inferred from chat behavior.
+
+You can think of it as:
+
+- reading behavioral tendencies from expression style, execution style, emotional reaction, and social style in chats
+- mapping those tendencies to concrete role labels instead of only abstract dimensions
+- using the result for chat profiling, relationship reading, and team-collaboration analysis
+
+Important caveats:
+
+- this is not a clinical diagnosis
+- this is not a formal standardized psychological test
+- it is a fixed-role system designed for transcript-based analysis
+
+### Quick Guide to the 27 Roles
+
+#### Laid-Back / Shutdown Roles
+
+- `DEAD`: fully checked out, low-reactivity, low-engagement
+- `ZZZZ`: sleepy, absent, or chronically low-presence
+- `MALO`: laid-back worker, low-intensity and anti-hustle
+- `IMFW`: self-deprecating and quick to dismiss self-worth
+- `OJBK`: easy-going, rarely wants conflict or friction
+
+#### Emotional-Overload Roles
+
+- `IMSB`: self-blaming, highly prone to internal attack
+- `OH-NO`: anxious, sensitive, and quick to expect bad outcomes
+- `THAN-K`: over-grateful people-pleaser type
+- `ATM-er`: tends to over-give time, energy, or resources
+- `LOVE-R`: emotionally driven and easily moved by relationships
+- `JOKE-R`: keeps the room light through humor or self-mockery
+- `HHHH`: playful and funny on the surface, softer underneath
+
+#### Clear-Headed Roles
+
+- `BOSS`: directional, leading, and naturally takes charge
+- `CTRL`: controlled, strategic, and good at reading the room
+- `GOGO`: action-oriented, strong executor, low drag
+- `THIN-K`: analytical and reflective before acting
+- `SHIT`: cynical but clear-eyed, often ends up cleaning messes
+- `MONK`: detached, calm, boundary-aware, and inwardly stable
+
+#### Social / Personality Roles
+
+- `MUM`: caring, nurturing, and always filling gaps for others
+- `FAKE`: socially adaptive, guarded, and not easy to read
+- `SEXY`: confident, expressive, and naturally attention-grabbing
+- `SOLO`: highly independent, private, and low-social-energy
+- `FUCK`: rebellious, anti-control, and hard to suppress
+- `WOC!`: blunt, explosive, and fast-reacting
+- `DRUN-K`: tends to use drinking as expression or release
+- `POOR`: strongly shaped by survival pressure and scarcity
+- `Dior-s`: cynical, self-mocking, and distant from mainstream success narratives
 
 ### Fixed Role System
 
