@@ -30,12 +30,6 @@ Reference project:
 - 时间切片聊天分析
 - 多消息源的协作关系分析
 
-### 参考项目
-
-本项目的 README 结构和整体工作流说明参考了下面这个仓库，并在其基础上改造成固定 27 角色的 SBTI 版本：
-
-- https://github.com/OpenEduTech/chatmessage-mbti-analyzer-openclaw-repo
-
 ### 重要前置条件
 
 这个仓库不会自动帮用户安装消息导出 CLI。
