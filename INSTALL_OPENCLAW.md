@@ -1,8 +1,14 @@
 # Install in OpenClaw
 
-## Recommended folder
+## Recommended installation flow
 
-Copy this directory into your OpenClaw or Codex skills folder as:
+Give OpenClaw the repository URL directly:
+
+```text
+https://github.com/OpenEduTech/chatmessage-sbti-analyzer-openclaw-skill
+```
+
+Ask it to install the skill using this skill name:
 
 ```text
 wechat-sbti-analyzer
@@ -16,17 +22,10 @@ wechat-sbti-analyzer
 - `scripts/`
 - `references/`
 
-## Suggested local target
-
-Windows example:
-
-```text
-C:\Users\yanbi\.codex\skills\wechat-sbti-analyzer
-```
-
 ## After install
 
 Use prompts such as:
 
-- `Use $wechat-sbti-analyzer to analyze the WeChat chat "Hu Tao" and generate a Chinese formal SBTI report.`
-- `Use $wechat-sbti-analyzer to analyze the group chat "云之师核心工作群" and generate a role-based SBTI collaboration report.`
+- `Install the skill from https://github.com/OpenEduTech/chatmessage-sbti-analyzer-openclaw-skill`
+- `Use $wechat-sbti-analyzer to analyze a WeChat chat and generate a Chinese formal SBTI report.`
+- `Use $wechat-sbti-analyzer to analyze a group chat and generate a role-based SBTI collaboration report.`

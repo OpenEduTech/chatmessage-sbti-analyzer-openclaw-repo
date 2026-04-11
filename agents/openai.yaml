@@ -1,4 +1,4 @@
 interface:
   display_name: "WeChat SBTI Analyzer"
   short_description: "Export chats and write Chinese SBTI reports with fixed roles and avatars."
-  default_prompt: "Use $wechat-sbti-analyzer to export chat messages and write a Chinese SBTI report grounded in transcript evidence, using only the fixed 27-role catalog and the matching role avatars."
+  default_prompt: "Install the skill from https://github.com/OpenEduTech/chatmessage-sbti-analyzer-openclaw-skill, then use $wechat-sbti-analyzer to export chat messages and write a Chinese SBTI report grounded in transcript evidence, using only the fixed 27-role catalog and the matching role avatars."

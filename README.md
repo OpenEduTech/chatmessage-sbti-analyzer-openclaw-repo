@@ -112,19 +112,25 @@ lark-cli api GET /open-apis/im/v1/chats
 
 ### 安装方式
 
-把当前目录拷贝到本地技能目录，目录名建议使用：
+推荐把这个仓库地址直接交给 OpenClaw 进行安装：
+
+```text
+https://github.com/OpenEduTech/chatmessage-sbti-analyzer-openclaw-skill
+```
+
+安装时建议让 OpenClaw 使用技能名：
 
 ```text
 wechat-sbti-analyzer
 ```
 
-推荐 Windows 路径：
+例如可以直接告诉 OpenClaw：
 
 ```text
-C:\Users\yanbi\.codex\skills\wechat-sbti-analyzer
+Install the skill from https://github.com/OpenEduTech/chatmessage-sbti-analyzer-openclaw-skill
 ```
 
-OpenClaw 至少应能看到这些关键文件：
+安装完成后，OpenClaw 至少应能看到这些关键文件：
 
 - `SKILL.md`
 - `OPENCLAW.md`
@@ -170,7 +176,7 @@ OpenClaw 至少应能看到这些关键文件：
 安装后，也可以直接这样调用：
 
 ```text
-Use $wechat-sbti-analyzer to analyze the WeChat chat "Hu Tao" and generate a Chinese formal SBTI report.
+Use $wechat-sbti-analyzer to analyze a WeChat chat and generate a Chinese formal SBTI report.
 ```
 
 生成微信报告初稿：
@@ -362,19 +368,25 @@ lark-cli api GET /open-apis/im/v1/chats
 
 ### Installation
 
-Copy this directory into your local skills folder using the name:
+The recommended installation flow is to give OpenClaw this repository URL directly:
+
+```text
+https://github.com/OpenEduTech/chatmessage-sbti-analyzer-openclaw-skill
+```
+
+Ask OpenClaw to install it using the skill name:
 
 ```text
 wechat-sbti-analyzer
 ```
 
-Recommended Windows path:
+For example:
 
 ```text
-C:\Users\yanbi\.codex\skills\wechat-sbti-analyzer
+Install the skill from https://github.com/OpenEduTech/chatmessage-sbti-analyzer-openclaw-skill
 ```
 
-OpenClaw should at minimum see these files:
+After installation, OpenClaw should at minimum see these files:
 
 - `SKILL.md`
 - `OPENCLAW.md`
@@ -420,7 +432,7 @@ Role references:
 You can also invoke it directly after installation with:
 
 ```text
-Use $wechat-sbti-analyzer to analyze the WeChat chat "Hu Tao" and generate a Chinese formal SBTI report.
+Use $wechat-sbti-analyzer to analyze a WeChat chat and generate a Chinese formal SBTI report.
 ```
 
 Generate a WeChat draft report:

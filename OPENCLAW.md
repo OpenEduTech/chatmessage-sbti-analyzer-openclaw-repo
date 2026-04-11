@@ -1,6 +1,6 @@
 # ChatMessage SBTI Analyzer for OpenClaw
 
-Use this folder as an installable OpenClaw workflow for:
+Use this repository as an installable OpenClaw workflow for:
 
 - exporting WeChat personal chats
 - exporting WeChat group chats
@@ -53,7 +53,7 @@ python3 ./scripts/feishu_chat_pipeline.py draft --chat-id "<chat-id>" --chat-nam
 
 ## Recommended OpenClaw Prompt
 
-Use `$wechat-sbti-analyzer` to export the target chat, read the transcript artifacts, then write a Chinese SBTI report grounded in transcript evidence. Keep SBTI as a behavior-based inference, choose roles only from the fixed 27-role catalog, and insert the matching avatar near the main role heading.
+Install the skill from `https://github.com/OpenEduTech/chatmessage-sbti-analyzer-openclaw-skill`, then use `$wechat-sbti-analyzer` to export the target chat, read the transcript artifacts, and write a Chinese SBTI report grounded in transcript evidence. Keep SBTI as a behavior-based inference, choose roles only from the fixed 27-role catalog, and insert the matching avatar near the main role heading.
 
 ## Command Variants
 

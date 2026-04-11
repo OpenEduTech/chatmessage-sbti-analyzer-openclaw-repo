@@ -1,4 +1,4 @@
-Use the workflow files in this repository to analyze the WeChat chat "Hu Tao" as a family or intimate relationship.
+Use the workflow files in this repository to analyze a WeChat chat as a family or intimate relationship.
 
 Requirements:
 1. Export the full chat first.
