@@ -1,0 +1,12 @@
+Use the workflow files in this folder to analyze the WeChat chat "<chat name>".
+
+Requirements:
+1. Export the full chat first.
+2. Generate or refine `formal-report-draft.md`.
+3. Write the final report in Chinese.
+4. Treat SBTI as a behavior-based inference, not a diagnosis.
+5. Define the SBTI rubric before assigning labels.
+6. Give one most likely SBTI label and two backup labels for each side.
+
+Expected output:
+- A polished Chinese SBTI and interaction report.

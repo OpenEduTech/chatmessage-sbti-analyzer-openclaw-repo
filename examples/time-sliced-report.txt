@@ -1,0 +1,7 @@
+Use the workflow files in this folder to analyze the WeChat chat "<chat name>" only for the period from "<start time>" to "<end time>".
+
+Requirements:
+1. Export only the selected time range.
+2. Generate a Chinese formal report draft.
+3. Keep SBTI as a behavior-based inference rather than a diagnosis.
+4. Make clear that the conclusion is based only on the selected time window.

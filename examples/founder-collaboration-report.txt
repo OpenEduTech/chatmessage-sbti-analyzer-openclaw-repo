@@ -1,0 +1,13 @@
+Use the workflow files in this folder to analyze the WeChat chat "<chat name>" as a founder or work-partner relationship.
+
+Focus on:
+- each person's likely SBTI tendency
+- decision style
+- pressure response
+- complementarity
+- conflict pattern
+
+Keep SBTI as a behavior-based inference.
+
+Expected output:
+- A Chinese founder collaboration report with SBTI analysis and practical recommendations.

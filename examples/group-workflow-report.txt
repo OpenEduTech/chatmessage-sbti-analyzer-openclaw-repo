@@ -1,0 +1,10 @@
+Use the workflow files in this folder to analyze the WeChat group "<group name>".
+
+Requirements:
+1. Export the full group chat first.
+2. Generate a Chinese formal report draft.
+3. Analyze likely SBTI tendencies for key members.
+4. Focus on workflow and team structure before SBTI.
+
+Expected output:
+- A Chinese team workflow and member SBTI report.
