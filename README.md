@@ -1,10 +1,16 @@
 # ChatMessage SBTI Analyzer for OpenClaw
 
-Installable OpenClaw / Codex skill for exporting WeChat or Feishu chats and generating Chinese SBTI reports with:
+## 这个仓库做什么
 
-- a fixed 27-role SBTI catalog
-- role avatar insertion in final reports
-- reusable prompts, templates, and polishing workflow
+本仓库在消息导出 CLI 之上增加了一层更高阶的分析流程：
+
+1. 导出目标聊天或群聊
+2. 生成统一的聊天文本与元数据
+3. 生成固定 27 角色的 SBTI 角色库与头像清单
+4. 生成正式报告模板
+5. 生成中文正式报告初稿
+6. 生成最终润色提示词
+7. 可选地通过飞书 CLI 把报告发布到飞书文档或发送通知
 
 ## 中文版
 
@@ -127,18 +133,6 @@ Install the skill from https://github.com/OpenEduTech/chatmessage-sbti-analyzer-
 - `agents/openai.yaml`
 - `scripts/`
 - `references/`
-
-### 这个仓库做什么
-
-本仓库在消息导出 CLI 之上增加了一层更高阶的分析流程：
-
-1. 导出目标聊天或群聊
-2. 生成统一的聊天文本与元数据
-3. 生成固定 27 角色的 SBTI 角色库与头像清单
-4. 生成正式报告模板
-5. 生成中文正式报告初稿
-6. 生成最终润色提示词
-7. 可选地通过飞书 CLI 把报告发布到飞书文档或发送通知
 
 ### SBTI 性格测试是什么
 
