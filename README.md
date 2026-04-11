@@ -333,12 +333,6 @@ Typical use cases:
 - time-sliced chat analysis
 - multi-source collaboration analysis
 
-### Reference Project
-
-This repository borrows the README structure and workflow framing from the MBTI version below, then adapts it into a fixed 27-role SBTI skill:
-
-- https://github.com/OpenEduTech/chatmessage-mbti-analyzer-openclaw-repo
-
 ### Important Prerequisites
 
 This repository does not install chat-export CLIs for the user.
