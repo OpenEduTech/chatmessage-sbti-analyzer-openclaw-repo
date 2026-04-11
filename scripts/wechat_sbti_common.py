@@ -136,6 +136,21 @@ def sanitize_name(value):
     return "".join("_" if ch in '<>:"/\\|?*' else ch for ch in value)
 
 
+def normalize_time_range(start_time=None, end_time=None, start_date=None, end_date=None):
+    resolved_start = start_time
+    resolved_end = end_time
+    if start_date:
+        resolved_start = f"{start_date} 00:00:00"
+    if end_date:
+        resolved_end = f"{end_date} 23:59:59"
+    if resolved_start and resolved_end:
+        start_dt = datetime.fromisoformat(resolved_start.replace(" ", "T"))
+        end_dt = datetime.fromisoformat(resolved_end.replace(" ", "T"))
+        if start_dt > end_dt:
+            raise ValueError("Start time must be earlier than or equal to end time.")
+    return resolved_start, resolved_end
+
+
 def get_history_page(chat_name, limit, offset, start_time, end_time, include_media_paths):
     args = ["history", chat_name, "--limit", str(limit), "--offset", str(offset), "--format", "json"]
     if start_time:
@@ -682,6 +697,8 @@ def build_parser():
         subparser.add_argument("--page-size", type=int, default=200)
         subparser.add_argument("--start-time")
         subparser.add_argument("--end-time")
+        subparser.add_argument("--start-date", help="Date in YYYY-MM-DD format. Expands to 00:00:00 on that day.")
+        subparser.add_argument("--end-date", help="Date in YYYY-MM-DD format. Expands to 23:59:59 on that day.")
         subparser.add_argument("--include-media-paths", action="store_true")
         if command in ("template", "draft"):
             subparser.add_argument("--skip-export", action="store_true")
@@ -693,9 +710,10 @@ def main():
     args = parser.parse_args()
     output_root = Path(args.output_root)
     output_root.mkdir(parents=True, exist_ok=True)
+    start_time, end_time = normalize_time_range(args.start_time, args.end_time, args.start_date, args.end_date)
 
     if args.command == "export":
-        result = export_chat(args.chat_name, output_root, args.page_size, args.start_time, args.end_time, args.include_media_paths)
+        result = export_chat(args.chat_name, output_root, args.page_size, start_time, end_time, args.include_media_paths)
         print("")
         print("Workflow complete.")
         print(f"Output directory: {result['run_dir']}")
@@ -704,7 +722,7 @@ def main():
         print(f"Prompt file: {result['prompt_path']}")
         return 0
 
-    run_dir = get_latest_export_dir(output_root, args.chat_name) if args.skip_export else export_chat(args.chat_name, output_root, args.page_size, args.start_time, args.end_time, args.include_media_paths)["run_dir"]
+    run_dir = get_latest_export_dir(output_root, args.chat_name) if args.skip_export else export_chat(args.chat_name, output_root, args.page_size, start_time, end_time, args.include_media_paths)["run_dir"]
 
     if args.command == "template":
         report_path = write_template(args.chat_name, run_dir)

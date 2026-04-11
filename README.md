@@ -232,6 +232,14 @@ Use $wechat-sbti-analyzer to analyze a WeChat chat and generate a Chinese formal
 python3 ./scripts/wechat_sbti_common.py draft --chat-name "<chat name>"
 ```
 
+指定日期范围：
+
+```bash
+python3 ./scripts/wechat_sbti_common.py draft --chat-name "<chat name>" --start-date "2026-04-01" --end-date "2026-04-09"
+```
+
+如果不指定日期范围，则默认分析全部聊天记录。
+
 Windows：
 
 ```powershell
@@ -245,6 +253,14 @@ python .\scripts\wechat_sbti_common.py draft --chat-name "<chat name>"
 ```bash
 python3 ./scripts/feishu_chat_pipeline.py draft --chat-id "<chat-id>" --chat-name "<chat name>"
 ```
+
+指定日期范围：
+
+```bash
+python3 ./scripts/feishu_chat_pipeline.py draft --chat-id "<chat-id>" --chat-name "<chat name>" --start-date "2026-04-01" --end-date "2026-04-09"
+```
+
+如果不指定日期范围，则默认分析全部聊天记录。
 
 如果明确是群聊：
 
@@ -539,6 +555,14 @@ Generate a WeChat draft report:
 python3 ./scripts/wechat_sbti_common.py draft --chat-name "<chat name>"
 ```
 
+Limit analysis to a date range:
+
+```bash
+python3 ./scripts/wechat_sbti_common.py draft --chat-name "<chat name>" --start-date "2026-04-01" --end-date "2026-04-09"
+```
+
+If no date range is provided, the workflow analyzes the full chat history.
+
 Windows:
 
 ```powershell
@@ -552,6 +576,14 @@ Generate a Feishu draft report:
 ```bash
 python3 ./scripts/feishu_chat_pipeline.py draft --chat-id "<chat-id>" --chat-name "<chat name>"
 ```
+
+Limit analysis to a date range:
+
+```bash
+python3 ./scripts/feishu_chat_pipeline.py draft --chat-id "<chat-id>" --chat-name "<chat name>" --start-date "2026-04-01" --end-date "2026-04-09"
+```
+
+If no date range is provided, the workflow analyzes the full chat history.
 
 If the target is explicitly a group chat:
 
