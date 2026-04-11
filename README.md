@@ -6,29 +6,11 @@ Installable OpenClaw / Codex skill for exporting WeChat or Feishu chats and gene
 - role avatar insertion in final reports
 - reusable prompts, templates, and polishing workflow
 
-## Quick Install
+Reference project:
 
-Copy this folder into your local skills directory as:
+- https://github.com/OpenEduTech/chatmessage-mbti-analyzer-openclaw-repo
 
-```text
-wechat-sbti-analyzer
-```
-
-Recommended Windows path:
-
-```text
-C:\Users\yanbi\.codex\skills\wechat-sbti-analyzer
-```
-
-Key install files:
-
-- `SKILL.md`
-- `OPENCLAW.md`
-- `agents/openai.yaml`
-- `scripts/`
-- `references/`
-
-## 中文
+## 中文版
 
 ### 项目简介
 
@@ -39,17 +21,128 @@ Key install files:
 - 微信聊天记录
 - 飞书单聊与群聊消息
 
-### 这个仓库会生成什么
+适用场景包括：
 
-一次完整流程通常会生成：
+- 单聊人格分析
+- 合伙人 / 工作搭档分析
+- 家庭 / 亲密关系分析
+- 群聊工作模式分析
+- 时间切片聊天分析
+- 多消息源的协作关系分析
 
-- `all-messages.txt`
-- `metadata.json`
-- `sbti-role-catalog.md`
-- `sbti-analysis-prompt.md`
-- `formal-report-template.md`
-- `formal-report-draft.md`
-- `formal-report-polish-prompt.md`
+### 参考项目
+
+本项目的 README 结构和整体工作流说明参考了下面这个仓库，并在其基础上改造成固定 27 角色的 SBTI 版本：
+
+- https://github.com/OpenEduTech/chatmessage-mbti-analyzer-openclaw-repo
+
+### 重要前置条件
+
+这个仓库不会自动帮用户安装消息导出 CLI。
+
+在使用本仓库之前，请先按数据来源准备对应工具：
+
+1. 如果分析微信聊天，请先安装并初始化 `wechat-cli`
+2. 如果分析飞书聊天，请先安装并登录 `lark-cli`
+3. 确认本地有可用的 Python 3 环境
+4. 确认本地或账号侧已经具备访问聊天数据的权限
+
+相关项目：
+
+- 微信 CLI: https://github.com/freestylefly/wechat-cli
+- 飞书 / Lark CLI: 请参考飞书开放平台或 Lark CLI 官方安装说明
+
+### 微信使用前置
+
+#### Windows
+
+请确保：
+
+- 已安装并登录微信
+- 已安装可用的 Python
+- 已安装并可调用的 `wechat-cli`
+
+检查：
+
+```powershell
+python --version
+wechat-cli --help
+wechat-cli init
+wechat-cli sessions
+```
+
+#### macOS / Linux
+
+请确保：
+
+- 已安装并登录微信
+- 已安装可用的 Python 3
+- 已安装并可调用的 `wechat-cli`
+
+检查：
+
+```bash
+python3 --version
+wechat-cli --help
+wechat-cli init
+wechat-cli sessions
+```
+
+### 飞书使用前置
+
+请确保：
+
+- 已安装并登录 `lark-cli`
+- 已完成 CLI 初始化
+- 已安装可用的 Python 3
+- 当前账号具备访问飞书消息接口的权限
+
+检查：
+
+```bash
+python3 --version
+lark-cli auth status
+```
+
+如需直接访问消息接口，可再验证：
+
+```bash
+lark-cli api GET /open-apis/im/v1/chats
+```
+
+### 安装方式
+
+把当前目录拷贝到本地技能目录，目录名建议使用：
+
+```text
+wechat-sbti-analyzer
+```
+
+推荐 Windows 路径：
+
+```text
+C:\Users\yanbi\.codex\skills\wechat-sbti-analyzer
+```
+
+OpenClaw 至少应能看到这些关键文件：
+
+- `SKILL.md`
+- `OPENCLAW.md`
+- `agents/openai.yaml`
+- `scripts/`
+- `references/`
+
+### 这个仓库做什么
+
+本仓库在消息导出 CLI 之上增加了一层更高阶的分析流程：
+
+1. 导出目标聊天或群聊
+2. 生成统一的聊天文本与元数据
+3. 生成固定 27 角色的 SBTI 角色库与头像清单
+4. 生成正式报告模板
+5. 生成中文正式报告初稿
+6. 生成最终润色提示词
+7. 可选地通过飞书 CLI 把报告发布到飞书文档或发送通知
 
 ### 固定角色库
 
@@ -62,23 +155,25 @@ Key install files:
 
 生成报告时必须：
 
-- 只从这 27 个角色中选择主角色与备选角色
-- 明确写出分组 / 中文名 / 代号
+- 只从这 27 个角色中选择 `1` 个主角色和 `2` 个备选角色
+- 明确写出 `分组 / 中文名 / 代号`
 - 不允许自创额外角色名
+- 最终正式稿应尽量插入对应角色头像
 
 固定角色定义见：
 
 - `references/sbti-role-catalog.md`
+- `references/sbti-role-avatar-manifest.md`
 
-### 快速开始
+### 微信流水线
 
-安装后，可以直接这样调用：
+安装后，也可以直接这样调用：
 
 ```text
 Use $wechat-sbti-analyzer to analyze the WeChat chat "Hu Tao" and generate a Chinese formal SBTI report.
 ```
 
-微信聊天报告：
+生成微信报告初稿：
 
 ```bash
 python3 ./scripts/wechat_sbti_common.py draft --chat-name "<chat name>"
@@ -90,7 +185,9 @@ Windows：
 python .\scripts\wechat_sbti_common.py draft --chat-name "<chat name>"
 ```
 
-飞书聊天报告：
+### 飞书流水线
+
+生成飞书聊天报告初稿：
 
 ```bash
 python3 ./scripts/feishu_chat_pipeline.py draft --chat-id "<chat-id>" --chat-name "<chat name>"
@@ -102,32 +199,15 @@ python3 ./scripts/feishu_chat_pipeline.py draft --chat-id "<chat-id>" --chat-nam
 python3 ./scripts/feishu_chat_pipeline.py draft --chat-id "<chat-id>" --chat-name "<group name>" --chat-type group
 ```
 
-### 输出原则
+Windows：
 
-- SBTI 在本仓库中属于基于聊天行为模式的推断，不是正式心理测评。
-- 报告应优先使用聊天证据，而不是只给抽象标签。
-- 在给出最终角色之前，应先定义本次报告使用的 SBTI 评价框架。
-- 每个人都应输出 1 个主角色和 2 个备选角色。
-- 群聊分析应先看工作模式和角色分工，再看成员的 SBTI 角色倾向。
+```powershell
+python .\scripts\feishu_chat_pipeline.py draft --chat-id "<chat-id>" --chat-name "<chat name>"
+```
 
-### 如何直接润色成正式报告
+### 飞书发布能力
 
-执行 `draft` 后，目录里会额外生成一个 `formal-report-polish-prompt.md`。
-
-这个文件用于：
-
-- 直接把草稿推进成完整正式稿
-- 删除所有“待补充”“初判”“候选”等模板痕迹
-- 强制引用固定的 27 个角色库
-- 输出可直接交付的完整中文报告
-
-默认使用方式：
-
-1. 把 `all-messages.txt`、`sbti-role-catalog.md`、`formal-report-draft.md` 和 `formal-report-polish-prompt.md` 一起交给模型
-2. 让模型按 `formal-report-polish-prompt.md` 的要求直接输出最终正式报告
-3. 将输出保存为你自己的正式稿文件，例如 `formal-report-final.md`
-
-### 发布到飞书
+本仓库还支持把生成好的 Markdown 报告发布到飞书文档，或者向飞书聊天发送通知。
 
 发布文档：
 
@@ -141,43 +221,291 @@ python3 ./scripts/publish_to_feishu.py doc --file ./exports/wechat-sbti/<run>/fo
 python3 ./scripts/publish_to_feishu.py notify --chat-id "<chat-id>" --text "The SBTI report has been generated."
 ```
 
+### 输出文件
+
+一次成功运行通常会生成：
+
+- `all-messages.txt`
+- `metadata.json`
+- `sbti-role-catalog.md`
+- `sbti-role-avatar-manifest.md`
+- `sbti-analysis-prompt.md`
+- `formal-report-template.md`
+- `formal-report-draft.md`
+- `formal-report-polish-prompt.md`
+
+### 输出原则
+
+- SBTI 在本仓库中属于基于聊天行为模式的推断，不是正式心理测评
+- 报告应优先使用聊天证据，而不是只给抽象标签
+- 在给出最终角色之前，应先定义本次报告使用的 SBTI 评价框架
+- 每个人都应输出 `1` 个主角色和 `2` 个备选角色
+- 群聊分析应先看工作模式和角色分工，再看成员的 SBTI 角色倾向
+
+### 如何直接润色成正式报告
+
+执行 `draft` 后，目录里会额外生成一个 `formal-report-polish-prompt.md`。
+
+这个文件用于：
+
+- 直接把草稿推进成完整正式稿
+- 删除所有“待补充”“初判”“候选”等模板痕迹
+- 强制引用固定的 27 个角色库
+- 尽量在主角色标题附近插入对应头像
+- 输出可直接交付的完整中文报告
+
+默认使用方式：
+
+1. 把 `all-messages.txt`、`sbti-role-catalog.md`、`formal-report-draft.md` 和 `formal-report-polish-prompt.md` 一起交给模型
+2. 让模型按 `formal-report-polish-prompt.md` 的要求直接输出最终正式报告
+3. 将输出保存为你自己的正式稿文件，例如 `formal-report-final.md`
+
 ## English
 
 ### Overview
 
 `chatmessage-sbti-analyzer-openclaw-skill` is an installable OpenClaw skill for exporting and analyzing chat messages, then turning them into Chinese SBTI-style personality, relationship, and team-workflow reports.
 
-### Generated artifacts
+Supported data sources:
 
-- `all-messages.txt`
-- `metadata.json`
-- `sbti-role-catalog.md`
-- `sbti-analysis-prompt.md`
-- `formal-report-template.md`
-- `formal-report-draft.md`
-- `formal-report-polish-prompt.md`
+- WeChat chats
+- Feishu one-to-one and group chats
 
-### Role system
+Typical use cases:
 
-This workflow uses a fixed 27-role SBTI catalog grouped into 4 categories. Final reports must choose roles only from that catalog and print group, Chinese role name, and code together.
+- one-to-one personality analysis
+- founder or work-partner analysis
+- family or intimate relationship analysis
+- group workflow analysis
+- time-sliced chat analysis
+- multi-source collaboration analysis
 
-### Quick start
+### Reference Project
 
-WeChat:
+This repository borrows the README structure and workflow framing from the MBTI version below, then adapts it into a fixed 27-role SBTI skill:
+
+- https://github.com/OpenEduTech/chatmessage-mbti-analyzer-openclaw-repo
+
+### Important Prerequisites
+
+This repository does not install chat-export CLIs for the user.
+
+Before using this skill, prepare the corresponding tools for your data source:
+
+1. For WeChat analysis, install and initialize `wechat-cli`
+2. For Feishu analysis, install and sign in to `lark-cli`
+3. Make sure Python 3 is available locally
+4. Make sure your local machine or account already has permission to access the relevant chat data
+
+Related tools:
+
+- WeChat CLI: https://github.com/freestylefly/wechat-cli
+- Feishu / Lark CLI: please follow the official Feishu platform or official Lark CLI installation guide
+
+### WeChat Prerequisites
+
+#### Windows
+
+Make sure you have:
+
+- WeChat installed and signed in
+- a working Python installation
+- `wechat-cli` installed and callable
+
+Checks:
+
+```powershell
+python --version
+wechat-cli --help
+wechat-cli init
+wechat-cli sessions
+```
+
+#### macOS / Linux
+
+Make sure you have:
+
+- WeChat installed and signed in
+- a working Python 3 installation
+- `wechat-cli` installed and callable
+
+Checks:
+
+```bash
+python3 --version
+wechat-cli --help
+wechat-cli init
+wechat-cli sessions
+```
+
+### Feishu Prerequisites
+
+Make sure you have:
+
+- `lark-cli` installed and signed in
+- CLI initialization completed
+- a working Python 3 installation
+- permission to access the relevant Feishu chat APIs
+
+Checks:
+
+```bash
+python3 --version
+lark-cli auth status
+```
+
+If you want to verify message API access directly:
+
+```bash
+lark-cli api GET /open-apis/im/v1/chats
+```
+
+### Installation
+
+Copy this directory into your local skills folder using the name:
+
+```text
+wechat-sbti-analyzer
+```
+
+Recommended Windows path:
+
+```text
+C:\Users\yanbi\.codex\skills\wechat-sbti-analyzer
+```
+
+OpenClaw should at minimum see these files:
+
+- `SKILL.md`
+- `OPENCLAW.md`
+- `agents/openai.yaml`
+- `scripts/`
+- `references/`
+
+### What This Repository Does
+
+This skill adds a higher-level analysis workflow on top of chat-export CLIs:
+
+1. export the target chat
+2. generate unified transcript text and metadata
+3. generate the fixed 27-role SBTI catalog and avatar manifest
+4. generate a formal report template
+5. generate a Chinese draft report
+6. generate a final polishing prompt
+7. optionally publish the report to Feishu Docs or send a Feishu notification
+
+### Fixed Role System
+
+This workflow uses a fixed 27-role SBTI catalog grouped into 4 categories:
+
+- laid-back / shutdown roles
+- emotional-overload roles
+- clear-headed roles
+- social / personality roles
+
+Final reports must:
+
+- choose exactly `1` main role and `2` backup roles from the fixed catalog
+- print `group / Chinese role name / code` together
+- avoid inventing extra role names
+- preferably insert the matching role avatar near the main role heading
+
+Role references:
+
+- `references/sbti-role-catalog.md`
+- `references/sbti-role-avatar-manifest.md`
+
+### WeChat Pipeline
+
+You can also invoke it directly after installation with:
+
+```text
+Use $wechat-sbti-analyzer to analyze the WeChat chat "Hu Tao" and generate a Chinese formal SBTI report.
+```
+
+Generate a WeChat draft report:
 
 ```bash
 python3 ./scripts/wechat_sbti_common.py draft --chat-name "<chat name>"
 ```
 
-Feishu:
+Windows:
+
+```powershell
+python .\scripts\wechat_sbti_common.py draft --chat-name "<chat name>"
+```
+
+### Feishu Pipeline
+
+Generate a Feishu draft report:
 
 ```bash
 python3 ./scripts/feishu_chat_pipeline.py draft --chat-id "<chat-id>" --chat-name "<chat name>"
 ```
 
-### Principles
+If the target is explicitly a group chat:
 
-- SBTI in this repo is a behavior-based inference, not a formal diagnosis.
-- Ground every role choice in transcript evidence.
-- Define the SBTI rubric used in the report before assigning final roles.
-- For group analysis, focus first on operating model and role split, then on SBTI roles.
+```bash
+python3 ./scripts/feishu_chat_pipeline.py draft --chat-id "<chat-id>" --chat-name "<group name>" --chat-type group
+```
+
+Windows:
+
+```powershell
+python .\scripts\feishu_chat_pipeline.py draft --chat-id "<chat-id>" --chat-name "<chat name>"
+```
+
+### Feishu Publishing
+
+This repository also supports publishing generated Markdown reports to Feishu Docs or sending a Feishu chat notification.
+
+Publish a document:
+
+```bash
+python3 ./scripts/publish_to_feishu.py doc --file ./exports/wechat-sbti/<run>/formal-report-final.md --title "SBTI Report"
+```
+
+Send a notification:
+
+```bash
+python3 ./scripts/publish_to_feishu.py notify --chat-id "<chat-id>" --text "The SBTI report has been generated."
+```
+
+### Generated Artifacts
+
+A successful run usually creates:
+
+- `all-messages.txt`
+- `metadata.json`
+- `sbti-role-catalog.md`
+- `sbti-role-avatar-manifest.md`
+- `sbti-analysis-prompt.md`
+- `formal-report-template.md`
+- `formal-report-draft.md`
+- `formal-report-polish-prompt.md`
+
+### Output Principles
+
+- SBTI in this repository is a behavior-based inference, not a formal diagnosis
+- reports should prioritize transcript evidence rather than abstract labels alone
+- define the SBTI rubric used in the report before assigning final roles
+- each subject should receive `1` main role and `2` backup roles
+- for group analysis, focus first on operating model and role split, then on SBTI role tendency
+
+### How to Polish into a Final Report
+
+After running `draft`, the output directory also includes `formal-report-polish-prompt.md`.
+
+It is meant to:
+
+- turn the draft into a complete formal report
+- remove template traces such as placeholders or tentative wording
+- force the use of the fixed 27-role catalog
+- insert the matching avatar near the main role when possible
+- produce a deliverable Chinese final report
+
+Recommended usage:
+
+1. give the model `all-messages.txt`, `sbti-role-catalog.md`, `formal-report-draft.md`, and `formal-report-polish-prompt.md`
+2. ask it to output the final formal report directly according to `formal-report-polish-prompt.md`
+3. save the result as your own final file, for example `formal-report-final.md`
